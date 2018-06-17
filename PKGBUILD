@@ -15,9 +15,9 @@ _aufs=20180430
 _bfq=v8r12
 _bfqdate=20180531
 _sub=0
-_rc=rc0
-_commit=3ca24ce9ff764bc27bceb9b2fd8ece74846c3fd3
-_shortcommit=${_rc}.0610.g3ca24ce
+_rc=rc1
+_commit=ce397d215ccd07b8ae3f71db689aedb85d56ab40
+_shortcommit=${_rc}.0617.gce397d2
 pkgver=${_basekernel}${_shortcommit}
 #pkgver=${_basekernel}.${_sub}
 pkgrel=1
@@ -48,7 +48,6 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         0002-Partially-revert-swiotlb-remove-various-exports.patch
         # MANJARO Patches
-        '0001-drm-i915-edp-Only-use-the-alternate-fixed-mode-if-it.patch'
         '0001-iwlwifi-killer-ac-1550.patch'
         # Bootsplash
         '0001-bootsplash.patch'
@@ -64,15 +63,14 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('6d4c1b5342557652ab787eb6f209cf78892f2c2a1693104fefbf3932ca3baa48'
-            'bdfed6b8a1f9e2582702e7d462545b878a69fb6ff46c43800a639e10f9f4a496'
+sha256sums=('46fa8ef8c1b8598f63305a31caa1feac4adba2e60f7a7c1a708ef9ac79769302'
+            '6b5c29ad4824c2f31d86f640a8c008e4bc6fdbb5dd11ed67849988b6df50768c'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
             'd365ce80dab359d5277bd2f8568cad50a30ab269f222ed1bb12b8d74571e24a6'
-            'c08d12c699398ef88b764be1837b9ee11f2efd3188bd1bf4e8f85dfbeee58148'
             '863a02c53b5096a005cdde60d558f3e5d48d33d8360e513b915fa06e0df38c62'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
@@ -104,9 +102,6 @@ prepare() {
 
   # Nvidia driver
   patch -Np1 -i ../0002-Partially-revert-swiotlb-remove-various-exports.patch
-
-  # https://bugs.freedesktop.org/show_bug.cgi?id=103497
-  patch -Np1 -i ../0001-drm-i915-edp-Only-use-the-alternate-fixed-mode-if-it.patch
 
   # iwlwifi: add killer cards for 9000 series
   # https://forum.manjaro.org/t/46167
@@ -150,7 +145,7 @@ prepare() {
     cat "${srcdir}/config" > ./.config
   fi
 
-  cat "${srcdir}/config.aufs" >> ./.config
+  #cat "${srcdir}/config.aufs" >> ./.config
 
   if [ "${_kernelname}" != "" ]; then
     sed -i "s|CONFIG_LOCALVERSION=.*|CONFIG_LOCALVERSION=\"${_kernelname}\"|g" ./.config
@@ -159,7 +154,6 @@ prepare() {
 
   # set extraversion to pkgrel
   sed -ri "s|^(EXTRAVERSION =).*|\1 -${pkgrel}|" Makefile
-  sed -ri "s|^(PATCHLEVEL =).*|\1 18|" Makefile
 
   # don't run depmod on 'make install'. We'll do this ourselves in packaging
   sed -i '2iexit 0' scripts/depmod.sh
