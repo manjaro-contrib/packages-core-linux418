@@ -11,13 +11,13 @@ pkgname=('linux418' 'linux418-headers')
 _kernelname=-MANJARO
 _basekernel=4.18
 _basever=418
-_aufs=20180430
+_aufs=20180723
 _bfq=v8r12
 _bfqdate=20180531
 _sub=0
-_rc=rc1
-_commit=ce397d215ccd07b8ae3f71db689aedb85d56ab40
-_shortcommit=${_rc}.0617.gce397d2
+_rc=rc6
+_commit=d72e90f33aa4709ebecc5005562f52335e106a60
+_shortcommit=${_rc}.0724.gd72e90f
 pkgver=${_basekernel}${_shortcommit}
 #pkgver=${_basekernel}.${_sub}
 pkgrel=1
@@ -30,23 +30,22 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         #"http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
         "linux-${pkgver}.tar.gz::https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/snapshot/linux-$_commit.tar.gz"
         # the main kernel config files
-        'config.x86_64' 'config' # 'config.aufs'
+        'config.x86_64' 'config' 'config.aufs'
         "${pkgbase}.preset" # standard config files for mkinitcpio ramdisk
         '60-linux.hook'     # pacman hook for depmod
         '90-linux.hook'     # pacman hook for initramfs regeneration
-        #"aufs4.x-rcN-${_aufs}.patch.bz2"
-        #'aufs4-base.patch'
-        #'aufs4-kbuild.patch'
-        #'aufs4-loopback.patch'
-        #'aufs4-mmap.patch'
-        #'aufs4-standalone.patch'
-        #'tmpfs-idr.patch'
-        #'vfs-ino.patch'
+        "aufs4.x-rcN-${_aufs}.patch.bz2"
+        'aufs4-base.patch'
+        'aufs4-kbuild.patch'
+        'aufs4-loopback.patch'
+        'aufs4-mmap.patch'
+        'aufs4-standalone.patch'
+        'tmpfs-idr.patch'
+        'vfs-ino.patch'
         #"0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/0adb328...698937e.patch"
         #0001-BFQ-${_bfq}-${_bfqdate}.patch
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
-        0002-Partially-revert-swiotlb-remove-various-exports.patch
         # MANJARO Patches
         '0001-iwlwifi-killer-ac-1550.patch'
         # Bootsplash
@@ -63,14 +62,22 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('46fa8ef8c1b8598f63305a31caa1feac4adba2e60f7a7c1a708ef9ac79769302'
+sha256sums=('2fe0b633eafd2a0e2540cf756ef45d0955e95d1eeb0412fd408dcf4533a003e6'
             '6b5c29ad4824c2f31d86f640a8c008e4bc6fdbb5dd11ed67849988b6df50768c'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
+            'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
+            'dc4c61916632993c32138df6b544e4dca6301eee27ed9ed1af17cc6ab97777ad'
+            '42a7bf53433e2a6edf0954f8a5a5a620b48dcc11e5c013859e9b8746549cf742'
+            'de7051f531e4f5c3ccb995489f23946c867b4c36c7b464559e43a15f3ad76f6d'
+            '7e34cd6216fadcf947a94cb0492ff96f8f87c4fc15ff0ff9b9f16e903d13760a'
+            '4ee457de2876347d765ee089f2092aef675fe64fb4827eddae748081396a9b42'
+            'e9e9e02a3e23ca107d7fdde4392c7617aa699e213e8f5109a2cf965e0f1e92f6'
+            '28fbe94397383c99f51f74391dcb9725789763a568411f5c9dcbdfc748acbe9a'
+            'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
-            'd365ce80dab359d5277bd2f8568cad50a30ab269f222ed1bb12b8d74571e24a6'
             '863a02c53b5096a005cdde60d558f3e5d48d33d8360e513b915fa06e0df38c62'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
@@ -100,9 +107,6 @@ prepare() {
   # disable USER_NS for non-root users by default
   patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
 
-  # Nvidia driver
-  patch -Np1 -i ../0002-Partially-revert-swiotlb-remove-various-exports.patch
-
   # iwlwifi: add killer cards for 9000 series
   # https://forum.manjaro.org/t/46167
   patch -Np1 -i "${srcdir}/0001-iwlwifi-killer-ac-1550.patch"
@@ -124,14 +128,14 @@ prepare() {
   git apply -p1 < "${srcdir}/0013-bootsplash.patch"
 
   # add aufs4 support
-  #patch -Np1 -i "${srcdir}/aufs4.x-rcN-${_aufs}.patch"
-  #patch -Np1 -i "${srcdir}/aufs4-base.patch"
-  #patch -Np1 -i "${srcdir}/aufs4-kbuild.patch"
-  #patch -Np1 -i "${srcdir}/aufs4-loopback.patch"
-  #patch -Np1 -i "${srcdir}/aufs4-mmap.patch"
-  #patch -Np1 -i "${srcdir}/aufs4-standalone.patch"
-  #patch -Np1 -i "${srcdir}/tmpfs-idr.patch"
-  #patch -Np1 -i "${srcdir}/vfs-ino.patch"
+  patch -Np1 -i "${srcdir}/aufs4.x-rcN-${_aufs}.patch"
+  patch -Np1 -i "${srcdir}/aufs4-base.patch"
+  patch -Np1 -i "${srcdir}/aufs4-kbuild.patch"
+  patch -Np1 -i "${srcdir}/aufs4-loopback.patch"
+  patch -Np1 -i "${srcdir}/aufs4-mmap.patch"
+  patch -Np1 -i "${srcdir}/aufs4-standalone.patch"
+  patch -Np1 -i "${srcdir}/tmpfs-idr.patch"
+  patch -Np1 -i "${srcdir}/vfs-ino.patch"
 
   # add BFQ scheduler
   #msg "Fix naming schema in BFQ-MQ patch"
@@ -145,7 +149,7 @@ prepare() {
     cat "${srcdir}/config" > ./.config
   fi
 
-  #cat "${srcdir}/config.aufs" >> ./.config
+  cat "${srcdir}/config.aufs" >> ./.config
 
   if [ "${_kernelname}" != "" ]; then
     sed -i "s|CONFIG_LOCALVERSION=.*|CONFIG_LOCALVERSION=\"${_kernelname}\"|g" ./.config
