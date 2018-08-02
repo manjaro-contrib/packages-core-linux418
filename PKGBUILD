@@ -16,8 +16,8 @@ _bfq=v8r12
 _bfqdate=20180531
 _sub=0
 _rc=rc7
-_commit=c1d61e7fe3760851319138550efb732273ab2e57
-_shortcommit=${_rc}.0731.gc1d61e7
+_commit=6b4703768268d09ac928c64474fd686adf4574f9
+_shortcommit=${_rc}.0801.g6b47037
 pkgver=${_basekernel}${_shortcommit}
 #pkgver=${_basekernel}.${_sub}
 pkgrel=1
@@ -48,7 +48,6 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         # MANJARO Patches
         '0001-iwlwifi-killer-ac-1550.patch'
-        '0001-revert-0fc784f.patch::https://github.com/torvalds/linux/commit/0fc784fb09f6db8d6650aac137daa779da25c73b.patch'
         '0001-pm-qos-i2c-touchpads.patch'
         # Bootsplash
         '0001-bootsplash.patch'
@@ -64,7 +63,7 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('09f04fa7c34cae62b8301555560f78fa75468c0096022339961d93671e1b76d1'
+sha256sums=('e6a55741d1ad6613a05891cb605fcc27526f56a110298ad03f864cc1e11750ba'
             'fbf98f5c402252f0c905228cfc2a13d75f7764091df035dee1d7284e326b97f2'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -81,8 +80,7 @@ sha256sums=('09f04fa7c34cae62b8301555560f78fa75468c0096022339961d93671e1b76d1'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
             '863a02c53b5096a005cdde60d558f3e5d48d33d8360e513b915fa06e0df38c62'
-            '65e3872c27e750b26a197ca5e8b7901b1da5528f94923df239fc8d97b94f57d1'
-            'a62815b3961798c291a595e48553befc90ecb6924cd1da89c7cce410130b7f16'
+            '963305d6dd678795f628cb675a57f207b5521fbcc1997fcc6a55c5eb10c0d02c'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
             '8c1c880f2caa9c7ae43281a35410203887ea8eae750fe8d360d0c8bf80fcc6e0'
@@ -108,13 +106,9 @@ prepare() {
   # enable only if you have "gen-stable-queue-patch.sh" executed before
   #patch -Np1 -i "${srcdir}/prepatch-${_basekernel}`date +%Y%m%d`"
 
-  # https://www.spinics.net/lists/kernel/msg2868741.html
-  sed -i '/vma->vm_ops = &dummy_vm_ops;/d' include/linux/mm.h
-
   # https://gitlab.manjaro.org/vivare/yepo-737a/issues/1
   # https://bugzilla.kernel.org/show_bug.cgi?id=199821
   # https://github.com/torvalds/linux/commit/0759e80b84e34a84e7e46e2b1adb528c83d84a47
-  patch -Rp1 -i ../0001-revert-0fc784f.patch
   patch -Np1 -i ../0001-pm-qos-i2c-touchpads.patch
 
   # disable USER_NS for non-root users by default
