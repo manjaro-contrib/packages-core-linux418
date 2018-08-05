@@ -16,8 +16,8 @@ _bfq=v8r12
 _bfqdate=20180531
 _sub=0
 _rc=rc7
-_commit=6b4703768268d09ac928c64474fd686adf4574f9
-_shortcommit=${_rc}.0801.g6b47037
+_commit=a8c199208cd68cc2d71684d84e37e3b56a2ae640
+_shortcommit=${_rc}.0805.ga8c1992
 pkgver=${_basekernel}${_shortcommit}
 #pkgver=${_basekernel}.${_sub}
 pkgrel=1
@@ -47,8 +47,7 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         # MANJARO Patches
-        '0001-iwlwifi-killer-ac-1550.patch'
-        '0001-pm-qos-i2c-touchpads.patch'
+        #'0001-pm-qos-i2c-touchpads.patch'
         # Bootsplash
         '0001-bootsplash.patch'
         '0002-bootsplash.patch'
@@ -63,7 +62,7 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('e6a55741d1ad6613a05891cb605fcc27526f56a110298ad03f864cc1e11750ba'
+sha256sums=('e8a48897df4f7dbce6835d6a0b336ba2e525342435528a4dceec7e0158c8c865'
             'fbf98f5c402252f0c905228cfc2a13d75f7764091df035dee1d7284e326b97f2'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -79,8 +78,6 @@ sha256sums=('e6a55741d1ad6613a05891cb605fcc27526f56a110298ad03f864cc1e11750ba'
             '28fbe94397383c99f51f74391dcb9725789763a568411f5c9dcbdfc748acbe9a'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
-            '863a02c53b5096a005cdde60d558f3e5d48d33d8360e513b915fa06e0df38c62'
-            '963305d6dd678795f628cb675a57f207b5521fbcc1997fcc6a55c5eb10c0d02c'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
             '8c1c880f2caa9c7ae43281a35410203887ea8eae750fe8d360d0c8bf80fcc6e0'
@@ -108,15 +105,12 @@ prepare() {
 
   # https://gitlab.manjaro.org/vivare/yepo-737a/issues/1
   # https://bugzilla.kernel.org/show_bug.cgi?id=199821
-  # https://github.com/torvalds/linux/commit/0759e80b84e34a84e7e46e2b1adb528c83d84a47
-  patch -Np1 -i ../0001-pm-qos-i2c-touchpads.patch
+  # https://bugzilla.redhat.com/show_bug.cgi?id=1526312
+  # we have to find something better as this creates regressions on other parts.
+  #patch -Np1 -i ../0001-pm-qos-i2c-touchpads.patch
 
   # disable USER_NS for non-root users by default
   patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
-
-  # iwlwifi: add killer cards for 9000 series
-  # https://forum.manjaro.org/t/46167
-  patch -Np1 -i "${srcdir}/0001-iwlwifi-killer-ac-1550.patch"
 
   # Add bootsplash - http://lkml.iu.edu/hypermail/linux/kernel/1710.3/01542.html
   patch -Np1 -i "${srcdir}/0001-bootsplash.patch"
