@@ -11,13 +11,13 @@ pkgname=('linux418' 'linux418-headers')
 _kernelname=-MANJARO
 _basekernel=4.18
 _basever=418
-_aufs=20180723
+_aufs=20180730
 _bfq=v8r12
 _bfqdate=20180531
 _sub=0
-_rc=rc7
-_commit=a8c199208cd68cc2d71684d84e37e3b56a2ae640
-_shortcommit=${_rc}.0805.ga8c1992
+_rc=rc8
+_commit=1236568ee3cbb0d3ac62d0074a29b97ecf34cbbc
+_shortcommit=${_rc}.0807.g1236568
 pkgver=${_basekernel}${_shortcommit}
 #pkgver=${_basekernel}.${_sub}
 pkgrel=1
@@ -47,7 +47,6 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         # MANJARO Patches
-        #'0001-pm-qos-i2c-touchpads.patch'
         # Bootsplash
         '0001-bootsplash.patch'
         '0002-bootsplash.patch'
@@ -62,19 +61,19 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('e8a48897df4f7dbce6835d6a0b336ba2e525342435528a4dceec7e0158c8c865'
-            'fbf98f5c402252f0c905228cfc2a13d75f7764091df035dee1d7284e326b97f2'
+sha256sums=('cfce61a15cab9163e20e4a167d5c2f8d80b7ae577fba0fbfd12d41bc7b551d75'
+            '717d662e4f93b2615c4a9a78c3214d85a0624b6ec2af240198ca92b055c8b14f'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            'dc4c61916632993c32138df6b544e4dca6301eee27ed9ed1af17cc6ab97777ad'
-            '42a7bf53433e2a6edf0954f8a5a5a620b48dcc11e5c013859e9b8746549cf742'
+            'b16e0ea3c6427ecc2b0a06f96f4cb55ee0d0570dcdcb1cb324711b10e8c3ee9d'
+            '7d3c38f1b433e3a1d466ca9a3d923376a1e5a64d1df6f79759add33d6b3d9444'
             'de7051f531e4f5c3ccb995489f23946c867b4c36c7b464559e43a15f3ad76f6d'
-            '7e34cd6216fadcf947a94cb0492ff96f8f87c4fc15ff0ff9b9f16e903d13760a'
-            '4ee457de2876347d765ee089f2092aef675fe64fb4827eddae748081396a9b42'
-            'e9e9e02a3e23ca107d7fdde4392c7617aa699e213e8f5109a2cf965e0f1e92f6'
+            '0701e85ff44972d9c60057b2ec65f8a651581ffc340d5a18ae0de360d96e6709'
+            '3796b53b56559a44d88c56baf8cdcc3a01ccfc281816a4017d973c2277c99743'
+            '75f3e6b42b75a4b6943b04091783dd055cd8bac5245d5c6111dd5f028c0d3081'
             '28fbe94397383c99f51f74391dcb9725789763a568411f5c9dcbdfc748acbe9a'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
@@ -102,12 +101,6 @@ prepare() {
   # http://git.kernel.org/?p=linux/kernel/git/stable/stable-queue.git
   # enable only if you have "gen-stable-queue-patch.sh" executed before
   #patch -Np1 -i "${srcdir}/prepatch-${_basekernel}`date +%Y%m%d`"
-
-  # https://gitlab.manjaro.org/vivare/yepo-737a/issues/1
-  # https://bugzilla.kernel.org/show_bug.cgi?id=199821
-  # https://bugzilla.redhat.com/show_bug.cgi?id=1526312
-  # we have to find something better as this creates regressions on other parts.
-  #patch -Np1 -i ../0001-pm-qos-i2c-touchpads.patch
 
   # disable USER_NS for non-root users by default
   patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
