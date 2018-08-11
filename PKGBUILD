@@ -16,8 +16,8 @@ _bfq=v8r12
 _bfqdate=20180531
 _sub=0
 _rc=rc8
-_commit=1236568ee3cbb0d3ac62d0074a29b97ecf34cbbc
-_shortcommit=${_rc}.0807.g1236568
+_commit=f313b43be461f157755a57c1156f86abe10588de
+_shortcommit=${_rc}.0810.gf313b43
 pkgver=${_basekernel}${_shortcommit}
 #pkgver=${_basekernel}.${_sub}
 pkgrel=1
@@ -61,7 +61,7 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('cfce61a15cab9163e20e4a167d5c2f8d80b7ae577fba0fbfd12d41bc7b551d75'
+sha256sums=('36357d5679a246e9a13175b5c464bfdb632c34d6940577779b6e1ac96ee7dff0'
             '717d662e4f93b2615c4a9a78c3214d85a0624b6ec2af240198ca92b055c8b14f'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
