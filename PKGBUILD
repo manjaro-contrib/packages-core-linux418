@@ -11,10 +11,10 @@ pkgname=('linux418' 'linux418-headers')
 _kernelname=-MANJARO
 _basekernel=4.18
 _basever=418
-_aufs=20180730
+_aufs=20180820
 _bfq=v8r12
 _bfqdate=20180531
-_sub=3
+_sub=5
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -22,16 +22,16 @@ url="http://www.kernel.org/"
 license=('GPL2')
 makedepends=('xmlto' 'docbook-xsl' 'kmod' 'inetutils' 'bc' 'elfutils' 'git')
 options=('!strip')
-source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.xz"
-        #"http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
+source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.xz"
+        "http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
         #"linux-${pkgver}.tar.gz::https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/snapshot/linux-$_commit.tar.gz"
-        https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-${pkgver}.tar.gz
+        #https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-${pkgver}.tar.gz
         # the main kernel config files
         'config.x86_64' 'config' 'config.aufs'
         "${pkgbase}.preset" # standard config files for mkinitcpio ramdisk
         '60-linux.hook'     # pacman hook for depmod
         '90-linux.hook'     # pacman hook for initramfs regeneration
-        "aufs4.x-rcN-${_aufs}.patch.bz2"
+        "aufs4.18-${_aufs}.patch.bz2"
         'aufs4-base.patch'
         'aufs4-kbuild.patch'
         'aufs4-loopback.patch'
@@ -58,20 +58,21 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('f7ce4a0d18976e35a7ef79620f45882b0816cd2df8981f612532c40e43981970'
+sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
+            'c88a4e56ab8a37e38c76dbb12be53a2a3379e920ce4b86003ccfff8a4a9d1f69'
             '960473142d5a7de353dfad6041bba3cce329823cd74472ac56178feb2c5bee41'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            'b16e0ea3c6427ecc2b0a06f96f4cb55ee0d0570dcdcb1cb324711b10e8c3ee9d'
-            '7d3c38f1b433e3a1d466ca9a3d923376a1e5a64d1df6f79759add33d6b3d9444'
-            'de7051f531e4f5c3ccb995489f23946c867b4c36c7b464559e43a15f3ad76f6d'
-            '0701e85ff44972d9c60057b2ec65f8a651581ffc340d5a18ae0de360d96e6709'
-            '3796b53b56559a44d88c56baf8cdcc3a01ccfc281816a4017d973c2277c99743'
-            '75f3e6b42b75a4b6943b04091783dd055cd8bac5245d5c6111dd5f028c0d3081'
-            '28fbe94397383c99f51f74391dcb9725789763a568411f5c9dcbdfc748acbe9a'
+            '55189c4e6b366dd8b440cb31f40f04ab3d6d3ceb8cdce02b1f2121c5a4ae6e14'
+            '4044ffc1ad7ae11bdb44d087d71d3df6b252d54f720d67678c445dd81aef3a80'
+            '4569a96eafb5d4325c473ec2a536a58b8e4ee58978d871f718b10e792930edc0'
+            'ab05e2668ea06a3ae636a4a6b472efeac74cafd4a23b530d94d732d705bee97f'
+            '761e3ae121e55772786329ff15c02253fa2166e0dd33a10c1bb9c13982465a0e'
+            'a48f5c99b105a511bf05e4c8c4394399db6d36e02f31163fe4ca6891052b5b60'
+            '842628cd02e0a94b8a6b0bb0b8d5ec85b9f52a5a851b8ecfa45e4eccf852df9a'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
@@ -89,11 +90,11 @@ sha256sums=('f7ce4a0d18976e35a7ef79620f45882b0816cd2df8981f612532c40e43981970'
             '035ea4b2a7621054f4560471f45336b981538a40172d8f17285910d4e0e0b3ef')
 prepare() {
   #mv "${srcdir}/linux-${_commit}" "${srcdir}/linux-${_basekernel}"
-  mv "${srcdir}/linux-${pkgver}" "${srcdir}/linux-${_basekernel}"
+  #mv "${srcdir}/linux-${pkgver}" "${srcdir}/linux-${_basekernel}"
   cd "${srcdir}/linux-${_basekernel}"
 
   # add upstream patch
-  #patch -p1 -i "${srcdir}/patch-${pkgver}"
+  patch -p1 -i "${srcdir}/patch-${pkgver}"
 
   # add latest fixes from stable queue, if needed
   # http://git.kernel.org/?p=linux/kernel/git/stable/stable-queue.git
@@ -120,7 +121,7 @@ prepare() {
   git apply -p1 < "${srcdir}/0013-bootsplash.patch"
 
   # add aufs4 support
-  patch -Np1 -i "${srcdir}/aufs4.x-rcN-${_aufs}.patch"
+  patch -Np1 -i "${srcdir}/aufs4.18-${_aufs}.patch"
   patch -Np1 -i "${srcdir}/aufs4-base.patch"
   patch -Np1 -i "${srcdir}/aufs4-kbuild.patch"
   patch -Np1 -i "${srcdir}/aufs4-loopback.patch"

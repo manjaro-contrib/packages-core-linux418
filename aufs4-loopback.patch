@@ -1,5 +1,5 @@
 SPDX-License-Identifier: GPL-2.0
-aufs4.x-rcN loopback patch
+aufs4.18 loopback patch
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
 index 5678bf8..ec9c4fb 100644
