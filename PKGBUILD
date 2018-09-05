@@ -13,8 +13,8 @@ _basekernel=4.18
 _basever=418
 _aufs=20180820
 _bfq=v8r12
-_bfqdate=20180531
-_sub=5
+_bfqdate=20180824
+_sub=6
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -39,8 +39,8 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         'aufs4-standalone.patch'
         'tmpfs-idr.patch'
         'vfs-ino.patch'
-        #"0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/0adb328...698937e.patch"
-        #0001-BFQ-${_bfq}-${_bfqdate}.patch
+        #"0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/94710ca...87bb74e.patch"
+        0001-BFQ-${_bfq}-${_bfqdate}.patch
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         # MANJARO Patches
@@ -59,8 +59,8 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
 sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
-            'c88a4e56ab8a37e38c76dbb12be53a2a3379e920ce4b86003ccfff8a4a9d1f69'
-            '960473142d5a7de353dfad6041bba3cce329823cd74472ac56178feb2c5bee41'
+            '5b76b5fd6b588f94ee834a5e7a084581ed5413719fcd1df40b031b9fd42818fd'
+            '5a4db12846a499812c36be545d4c87631b8166491ac1954a4ce3ff2cb7ff5fe6'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
@@ -74,6 +74,7 @@ sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
             'a48f5c99b105a511bf05e4c8c4394399db6d36e02f31163fe4ca6891052b5b60'
             '842628cd02e0a94b8a6b0bb0b8d5ec85b9f52a5a851b8ecfa45e4eccf852df9a'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
+            '4fd3d0f6c5d2147897fa2849666bf74f083e5c37076dde47b23e6c39618de2a3'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
@@ -131,10 +132,10 @@ prepare() {
   patch -Np1 -i "${srcdir}/vfs-ino.patch"
 
   # add BFQ scheduler
-  #msg "Fix naming schema in BFQ-MQ patch"
-  #sed -i -e "s|Fearless Coyote|Merciless Moray|g" \
-  #    "${srcdir}/0001-BFQ-${_bfq}-${_bfqdate}.patch"
-  #patch -Np1 -i "${srcdir}/0001-BFQ-${_bfq}-${_bfqdate}.patch"
+  msg "Fix naming schema in BFQ-MQ patch"
+  sed -i -e "s|SUBLEVEL = 0|SUBLEVEL = $_sub|g" \
+      "${srcdir}/0001-BFQ-${_bfq}-${_bfqdate}.patch"
+  patch -Np1 -i "${srcdir}/0001-BFQ-${_bfq}-${_bfqdate}.patch"
 
   if [ "${CARCH}" = "x86_64" ]; then
     cat "${srcdir}/config.x86_64" > ./.config
