@@ -14,7 +14,7 @@ _basever=418
 _aufs=20180820
 _bfq=v8r12
 _bfqdate=20180824
-_sub=6
+_sub=7
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -44,6 +44,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         # MANJARO Patches
+        '0001-clocksource_revert_remove_kthread.patch::https://lore.kernel.org/patchwork/patch/981925/raw/'
         # Bootsplash
         '0001-bootsplash.patch'
         '0002-bootsplash.patch'
@@ -59,7 +60,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
 sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
-            '5b76b5fd6b588f94ee834a5e7a084581ed5413719fcd1df40b031b9fd42818fd'
+            'bf74eca521d27dca031e70ac24ed0364a96e9750e14cc75de97076d881714e15'
             '5a4db12846a499812c36be545d4c87631b8166491ac1954a4ce3ff2cb7ff5fe6'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -76,6 +77,7 @@ sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
             '4fd3d0f6c5d2147897fa2849666bf74f083e5c37076dde47b23e6c39618de2a3'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
+            'cc97629d3ac5c457122af9ecf03083e4c573b69e0026c6bc993989cc500609df'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
             '8c1c880f2caa9c7ae43281a35410203887ea8eae750fe8d360d0c8bf80fcc6e0'
@@ -104,6 +106,9 @@ prepare() {
 
   # disable USER_NS for non-root users by default
   patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
+
+  # https://lkml.org/lkml/2018/9/5/246
+  patch -Np1 -i "${srcdir}/0001-clocksource_revert_remove_kthread.patch"
 
   # Add bootsplash - http://lkml.iu.edu/hypermail/linux/kernel/1710.3/01542.html
   patch -Np1 -i "${srcdir}/0001-bootsplash.patch"
