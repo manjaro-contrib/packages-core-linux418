@@ -12,9 +12,9 @@ _kernelname=-MANJARO
 _basekernel=4.18
 _basever=418
 _aufs=20180820
-_bfq=v8r12
-_bfqdate=20180824
-_sub=8
+_bfq=v9
+_bfqdate=20180915
+_sub=9
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -39,12 +39,11 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         'aufs4-standalone.patch'
         'tmpfs-idr.patch'
         'vfs-ino.patch'
-        #"0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/94710ca...87bb74e.patch"
+        #"0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/94710ca...0230edd.patch"
         0001-BFQ-${_bfq}-${_bfqdate}.patch
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         # MANJARO Patches
-        '0001-clocksource_revert_remove_kthread.patch::https://lore.kernel.org/patchwork/patch/981925/raw/'
         'v2-HID-i2c-hid-disable-runtime-PM-operations-on-hantick-touchpad.patch'
         # Bootsplash
         '0001-bootsplash.patch'
@@ -61,7 +60,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
 sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
-            '3b5b90535027daeb0d44d291c5e087595993f73f367e4e8dae608cb6631f00c6'
+            'd819e109cb892859f9ffbb4987678076e1535b9e60c12b6512d3847da43e528b'
             'a08f8a726965513bcc04229dd13acaf24fa5a7921dd0e199cbdc9c71789e0b87'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -76,9 +75,8 @@ sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
             'a48f5c99b105a511bf05e4c8c4394399db6d36e02f31163fe4ca6891052b5b60'
             '842628cd02e0a94b8a6b0bb0b8d5ec85b9f52a5a851b8ecfa45e4eccf852df9a'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
-            '4fd3d0f6c5d2147897fa2849666bf74f083e5c37076dde47b23e6c39618de2a3'
+            '882fc2d02d35b9c6b5800fc0d7c27c9b78b5e6175413dba8b46baf50aa455c90'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
-            'cc97629d3ac5c457122af9ecf03083e4c573b69e0026c6bc993989cc500609df'
             '1ea82cf444b01d50f68119f1ad39712793d96d2e7b67ffa9dd495acb9b283415'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
@@ -108,9 +106,6 @@ prepare() {
 
   # disable USER_NS for non-root users by default
   patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
-
-  # https://lkml.org/lkml/2018/9/5/246
-  patch -Np1 -i "${srcdir}/0001-clocksource_revert_remove_kthread.patch"
 
   # [PM-QOS] Kernel #199821 - issue with i2c-designware touchpads
   patch -Np1 -i "${srcdir}/v2-HID-i2c-hid-disable-runtime-PM-operations-on-hantick-touchpad.patch"
