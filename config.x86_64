@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/x86 4.18.8-1 Kernel Configuration
+# Linux/x86 4.18.10-1 Kernel Configuration
 #
 
 #
@@ -5986,6 +5986,7 @@ CONFIG_FB_DEFERRED_IO=y
 CONFIG_FB_BACKLIGHT=y
 CONFIG_FB_MODE_HELPERS=y
 CONFIG_FB_TILEBLITTING=y
+CONFIG_FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER=y
 
 #
 # Frame buffer hardware drivers

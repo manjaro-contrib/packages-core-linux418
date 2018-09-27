@@ -14,7 +14,7 @@ _basever=418
 _aufs=20180820
 _bfq=v9
 _bfqdate=20180915
-_sub=9
+_sub=10
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -58,10 +58,14 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0010-bootsplash.patch'
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
-        '0013-bootsplash.patch')
+        '0013-bootsplash.patch'
+        # Vendor logo
+        '0001-Export-is_console_locked.patch'
+        '0002-Call-WARN_CONSOLE_UNLOCKED-where-applicable.patch'
+        '0003-Add-support-for-deferred-console-takeover.patch')
 sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
-            'd819e109cb892859f9ffbb4987678076e1535b9e60c12b6512d3847da43e528b'
-            'a08f8a726965513bcc04229dd13acaf24fa5a7921dd0e199cbdc9c71789e0b87'
+            'ecab148471b5b4a1ef1bb0559815807bf553ff3f2b41f66b916c33b1694b9511'
+            '1f405e47c14d36f557a0872ee006bd48740426c113fe0aee07ee2f5654fd3bc5'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
@@ -90,7 +94,10 @@ sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
             'e9f22cbb542591087d2d66dc6dc912b1434330ba3cd13d2df741d869a2c31e89'
             '27471eee564ca3149dd271b0817719b5565a9594dc4d884fe3dc51a5f03832bc'
             '60e295601e4fb33d9bf65f198c54c7eb07c0d1e91e2ad1e0dd6cd6e142cb266d'
-            '035ea4b2a7621054f4560471f45336b981538a40172d8f17285910d4e0e0b3ef')
+            '035ea4b2a7621054f4560471f45336b981538a40172d8f17285910d4e0e0b3ef'
+            '7ab8961157b92b0bb140c91a94a7cc536f4c51b316be4a929c7a3c0b0b6961d9'
+            '17943445db0f23b377b8547a681bf71daccbaee52faea57f37e010372154674a'
+            'ef00205b64939eefa21eda96aa00af1c366a8a2268c2bf290fa8a1d5c0d4caa0')
 prepare() {
   #mv "${srcdir}/linux-${_commit}" "${srcdir}/linux-${_basekernel}"
   #mv "${srcdir}/linux-${pkgver}" "${srcdir}/linux-${_basekernel}"
@@ -125,6 +132,10 @@ prepare() {
   patch -Np1 -i "${srcdir}/0012-bootsplash.patch"
   # use git-apply to add binary files
   git apply -p1 < "${srcdir}/0013-bootsplash.patch"
+
+  patch -Np1 -i "${srcdir}/0001-Export-is_console_locked.patch"
+  patch -Np1 -i "${srcdir}/0002-Call-WARN_CONSOLE_UNLOCKED-where-applicable.patch"
+  patch -Np1 -i "${srcdir}/0003-Add-support-for-deferred-console-takeover.patch"
 
   # add aufs4 support
   patch -Np1 -i "${srcdir}/aufs4.18-${_aufs}.patch"
