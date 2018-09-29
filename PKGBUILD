@@ -14,7 +14,7 @@ _basever=418
 _aufs=20180820
 _bfq=v9
 _bfqdate=20180915
-_sub=10
+_sub=11
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -64,7 +64,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0002-Call-WARN_CONSOLE_UNLOCKED-where-applicable.patch'
         '0003-Add-support-for-deferred-console-takeover.patch')
 sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
-            'ecab148471b5b4a1ef1bb0559815807bf553ff3f2b41f66b916c33b1694b9511'
+            '7fbb39b70d7dffb782cdec1fa172805da3e0ae8f01b5687f50173d23b0f4f128'
             '1f405e47c14d36f557a0872ee006bd48740426c113fe0aee07ee2f5654fd3bc5'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -77,7 +77,7 @@ sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
             'ab05e2668ea06a3ae636a4a6b472efeac74cafd4a23b530d94d732d705bee97f'
             '761e3ae121e55772786329ff15c02253fa2166e0dd33a10c1bb9c13982465a0e'
             'a48f5c99b105a511bf05e4c8c4394399db6d36e02f31163fe4ca6891052b5b60'
-            '842628cd02e0a94b8a6b0bb0b8d5ec85b9f52a5a851b8ecfa45e4eccf852df9a'
+            '898dac1a3586abdc669c76192d93522879fe3125b75d652ca1d1c13a253b2835'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
             '882fc2d02d35b9c6b5800fc0d7c27c9b78b5e6175413dba8b46baf50aa455c90'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
