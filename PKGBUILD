@@ -11,10 +11,10 @@ pkgname=('linux418' 'linux418-headers')
 _kernelname=-MANJARO
 _basekernel=4.18
 _basever=418
-_aufs=20180820
+_aufs=20181001
 _bfq=v9
 _bfqdate=20180915
-_sub=11
+_sub=12
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -64,17 +64,17 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0002-Call-WARN_CONSOLE_UNLOCKED-where-applicable.patch'
         '0003-Add-support-for-deferred-console-takeover.patch')
 sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
-            '7fbb39b70d7dffb782cdec1fa172805da3e0ae8f01b5687f50173d23b0f4f128'
-            '1f405e47c14d36f557a0872ee006bd48740426c113fe0aee07ee2f5654fd3bc5'
+            '96bb1298d6644fe48de4a35535eb1280656864fc6e4ef523b3ba29a9bc6aec92'
+            '7052cbecc796cbb861091d3811fbea7a08beae95e3708d7daf3fecd717c4c8dc'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            '55189c4e6b366dd8b440cb31f40f04ab3d6d3ceb8cdce02b1f2121c5a4ae6e14'
+            'b43752bbaa8c97cf429510e1968656e605601bb4de605ae19351dc90648dbadd'
             '4044ffc1ad7ae11bdb44d087d71d3df6b252d54f720d67678c445dd81aef3a80'
             '4569a96eafb5d4325c473ec2a536a58b8e4ee58978d871f718b10e792930edc0'
-            'ab05e2668ea06a3ae636a4a6b472efeac74cafd4a23b530d94d732d705bee97f'
+            '872ad94632d2c1ac3515b623c9eb06d2e1c9f6373e828ab0856b07dc13dd3669'
             '761e3ae121e55772786329ff15c02253fa2166e0dd33a10c1bb9c13982465a0e'
             'a48f5c99b105a511bf05e4c8c4394399db6d36e02f31163fe4ca6891052b5b60'
             '898dac1a3586abdc669c76192d93522879fe3125b75d652ca1d1c13a253b2835'
