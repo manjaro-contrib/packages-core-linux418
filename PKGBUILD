@@ -14,7 +14,7 @@ _basever=418
 _aufs=20181001
 _bfq=v9
 _bfqdate=20180915
-_sub=12
+_sub=13
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -44,7 +44,6 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         # MANJARO Patches
-        'v2-HID-i2c-hid-disable-runtime-PM-operations-on-hantick-touchpad.patch'
         # Bootsplash
         '0001-bootsplash.patch'
         '0002-bootsplash.patch'
@@ -64,7 +63,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0002-Call-WARN_CONSOLE_UNLOCKED-where-applicable.patch'
         '0003-Add-support-for-deferred-console-takeover.patch')
 sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
-            '96bb1298d6644fe48de4a35535eb1280656864fc6e4ef523b3ba29a9bc6aec92'
+            'db9a1dc5cbe0b979f170ae4a28084f6777613cf76079a7e9b62209ca3ec5de30'
             '7052cbecc796cbb861091d3811fbea7a08beae95e3708d7daf3fecd717c4c8dc'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -81,7 +80,6 @@ sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
             '882fc2d02d35b9c6b5800fc0d7c27c9b78b5e6175413dba8b46baf50aa455c90'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
-            '1ea82cf444b01d50f68119f1ad39712793d96d2e7b67ffa9dd495acb9b283415'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
             '8c1c880f2caa9c7ae43281a35410203887ea8eae750fe8d360d0c8bf80fcc6e0'
@@ -113,9 +111,6 @@ prepare() {
 
   # disable USER_NS for non-root users by default
   patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
-
-  # [PM-QOS] Kernel #199821 - issue with i2c-designware touchpads
-  patch -Np1 -i "${srcdir}/v2-HID-i2c-hid-disable-runtime-PM-operations-on-hantick-touchpad.patch"
 
   # Add bootsplash - http://lkml.iu.edu/hypermail/linux/kernel/1710.3/01542.html
   patch -Np1 -i "${srcdir}/0001-bootsplash.patch"
