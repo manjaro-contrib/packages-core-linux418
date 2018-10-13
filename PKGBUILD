@@ -13,7 +13,7 @@ _basekernel=4.18
 _basever=418
 _aufs=20181001
 _bfq=v9
-_bfqdate=20180915
+_bfqdate=20181012
 _sub=14
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
@@ -39,8 +39,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         'aufs4-standalone.patch'
         'tmpfs-idr.patch'
         'vfs-ino.patch'
-        #"0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/94710ca...0230edd.patch"
-        0001-BFQ-${_bfq}-${_bfqdate}.patch
+        "0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/94710ca...e5c77a1.patch"
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         # MANJARO Patches
@@ -78,7 +77,7 @@ sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
             'a48f5c99b105a511bf05e4c8c4394399db6d36e02f31163fe4ca6891052b5b60'
             '898dac1a3586abdc669c76192d93522879fe3125b75d652ca1d1c13a253b2835'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
-            '882fc2d02d35b9c6b5800fc0d7c27c9b78b5e6175413dba8b46baf50aa455c90'
+            '8edbe8308a90c28b4d2e4aa9019034817021632320a35d506ccdc9746e72ae20'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
