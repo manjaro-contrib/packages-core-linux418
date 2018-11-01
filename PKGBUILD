@@ -11,12 +11,12 @@ pkgname=('linux418' 'linux418-headers')
 _kernelname=-MANJARO
 _basekernel=4.18
 _basever=418
-_aufs=20181001
+_aufs=20181022
 _bfq=v9
-_bfqdate=20181012
+_bfqdate=20181024
 _sub=16
 pkgver=${_basekernel}.${_sub}
-pkgrel=1
+pkgrel=2
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -39,10 +39,12 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         'aufs4-standalone.patch'
         'tmpfs-idr.patch'
         'vfs-ino.patch'
-        "0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/94710ca...e5c77a1.patch"
+        "0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/94710ca...10bbaa1.patch"
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         # MANJARO Patches
+        '0001-i2c-hid-override-HID-descriptors-for-certain-devices.patch'
+        '0002-i2c-hid-properly-terminate-i2c_hid_dmi_desc_override_table_array.patch'
         # Bootsplash
         '0001-bootsplash.patch'
         '0002-bootsplash.patch'
@@ -63,22 +65,24 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0003-Add-support-for-deferred-console-takeover.patch')
 sha256sums=('19d8bcf49ef530cd4e364a45b4a22fa70714b70349c8100e7308488e26f1eaf1'
             '01b3e00f733f60e1aa30db2f007aac6abbb7ac28d15ac951ee2a95279ee498fe'
-            '7754daf2103f22f87b37b0471f5093034a568123fd46b67eadeba98b020dd441'
+            'aaf9c399a4a86d9d738518f646f105e7c702a81285e8395b8f9ae6b193228d77'
             'a1f34dbcbda9931c01e71fec54f97f2b17165ac55c3cbf77c0389b025d3686ce'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            'b43752bbaa8c97cf429510e1968656e605601bb4de605ae19351dc90648dbadd'
+            'd8ed129028693f11e29ec5ef1a72047ddcdc36f33c7f011340a0fbaa7f71a2ad'
             '4044ffc1ad7ae11bdb44d087d71d3df6b252d54f720d67678c445dd81aef3a80'
             '4569a96eafb5d4325c473ec2a536a58b8e4ee58978d871f718b10e792930edc0'
-            '872ad94632d2c1ac3515b623c9eb06d2e1c9f6373e828ab0856b07dc13dd3669'
+            'c02304788326f1c355f5c2023fcf93462ea15789459a8fdd14d47d14b42f9b0a'
             '761e3ae121e55772786329ff15c02253fa2166e0dd33a10c1bb9c13982465a0e'
             'a48f5c99b105a511bf05e4c8c4394399db6d36e02f31163fe4ca6891052b5b60'
-            '898dac1a3586abdc669c76192d93522879fe3125b75d652ca1d1c13a253b2835'
+            'a50226860ed658251eb74014daad773cb0a8700ed7c5b81548ee4f77e8d6d4de'
             'e04a5caa4c4f9e8cb1794856ceccc7533ed469fda36c8f61369d95eb1b61696a'
-            '8edbe8308a90c28b4d2e4aa9019034817021632320a35d506ccdc9746e72ae20'
+            '79a1a006cdfa49889985facb2f8be0fd6876f56c68e77ccb026d5e1ad722305e'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
+            '94afbc6a9cb0709f6cd71879bae66454ec26d37c83f49f58e4de28d47678e66b'
+            '8dc7285a797c77e917aab1c05847370b71725389b9718c58b4565b40eed80d85'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
             '8c1c880f2caa9c7ae43281a35410203887ea8eae750fe8d360d0c8bf80fcc6e0'
@@ -110,6 +114,11 @@ prepare() {
 
   # disable USER_NS for non-root users by default
   patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
+
+  # https://bugzilla.redhat.com/show_bug.cgi?id=1526312
+  # https://forum.manjaro.org/t/36269/78
+  patch -Np1 -i ../0001-i2c-hid-override-HID-descriptors-for-certain-devices.patch
+  patch -Np1 -i ../0002-i2c-hid-properly-terminate-i2c_hid_dmi_desc_override_table_array.patch
 
   # Add bootsplash - http://lkml.iu.edu/hypermail/linux/kernel/1710.3/01542.html
   patch -Np1 -i "${srcdir}/0001-bootsplash.patch"
